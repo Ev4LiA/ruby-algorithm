@@ -337,4 +337,11 @@ class November2026
     order.reverse_each { |v| size[new_parent[v]] += size[v] if v != 0 }
     size
   end
+
+  # 2124. Check if All A's Appears Before All B's
+  # @param {String} s
+  # @return {Boolean}
+  def check_string(s)
+    !s.include?("ba")
+  end
 end
