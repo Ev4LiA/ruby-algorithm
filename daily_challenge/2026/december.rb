@@ -50,4 +50,46 @@ class December2026
 
     path.reverse.each_cons(2).to_a
   end
+
+  # 1844. Replace All Digits with Characters
+  # @param {String} s
+  # @return {String}
+  def replace_digits(s)
+    (1...s.length).step(2) do |i|
+      s[i] = (s[i - 1].ord + s[i].to_i).chr
+    end
+    s
+  end
+
+  # 2088. Count Fertile Pyramids in a Land
+  # @param {Integer[][]} grid
+  # @return {Integer}
+  def count_pyramids(grid)
+    n = grid[0].size
+
+    # prev[j] = tallest pyramid whose apex is at column j of the previously processed row
+    count = lambda do |rows|
+      total = 0
+      prev = Array.new(n, 0)
+      rows.each do |row|
+        cur = Array.new(n, 0)
+        n.times do |j|
+          next if row[j] == 0
+
+          cur[j] = if j > 0 && j < n - 1
+                     [prev[j - 1], prev[j], prev[j + 1]].min + 1
+                   else
+                     1
+                   end
+          total += cur[j] - 1 # an apex of height h gives h-1 pyramids (h ≥ 2)
+        end
+        prev = cur
+      end
+      total
+    end
+
+    # Pyramids grow downward, so build them from the bottom row up.
+    # Inverse pyramids grow upward, so build them from the top row down.
+    count.call(grid.reverse) + count.call(grid)
+  end
 end
