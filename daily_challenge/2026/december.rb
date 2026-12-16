@@ -92,4 +92,28 @@ class December2026
     # Inverse pyramids grow upward, so build them from the top row down.
     count.call(grid.reverse) + count.call(grid)
   end
+
+  # 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element
+  # @param {Integer[]} nums
+  # @return {Integer}
+  def longest_subarray(nums)
+    n = nums.size
+    ans = 1
+    pre = 0
+    l = 0
+    while l < n
+      r = l
+      r += 1 while r + 1 < n && nums[r] <= nums[r + 1]
+      len = r - l + 1
+      ans = [ans, [n, len + 1].min].max # extend by 1
+      if l > 0 && (pre == 1 || len == 1 ||
+                   nums[l - 2] <= nums[l] ||          # change X
+                   nums[l - 1] <= nums[l + 1])        # change Y
+        ans = [ans, pre + len].max                    # merge two pieces
+      end
+      pre = len # remember the previous piece's length
+      l = r + 1
+    end
+    ans
+  end
 end
