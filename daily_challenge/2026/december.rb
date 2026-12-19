@@ -116,4 +116,18 @@ class December2026
     end
     ans
   end
+
+  # 1961. Check If String Is a Prefix of Array
+  # @param {String} s
+  # @param {String[]} words
+  # @return {Boolean}
+  def is_prefix_string(s, words)
+    prefix = +""
+    words.each do |word|
+      prefix << word
+      return true if prefix == s
+      return false if prefix.size >= s.size
+    end
+    false
+  end
 end
