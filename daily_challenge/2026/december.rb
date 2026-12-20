@@ -130,4 +130,36 @@ class December2026
     end
     false
   end
+
+  # 2104. Sum of Subarray Ranges
+  # @param {Integer[]} nums
+  # @return {Integer}
+  def sub_array_ranges(nums)
+    n = nums.size
+    ans = 0
+
+    # Sum of subarray minimums (subtract)
+    stack = []
+    (0..n).each do |right|
+      while !stack.empty? && (right == n || nums[stack.last] >= nums[right])
+        mid = stack.pop
+        left = stack.empty? ? -1 : stack.last
+        ans -= nums[mid] * (right - mid) * (mid - left)
+      end
+      stack << right
+    end
+
+    # Sum of subarray maximums (add)
+    stack = []
+    (0..n).each do |right|
+      while !stack.empty? && (right == n || nums[stack.last] <= nums[right])
+        mid = stack.pop
+        left = stack.empty? ? -1 : stack.last
+        ans += nums[mid] * (right - mid) * (mid - left)
+      end
+      stack << right
+    end
+
+    ans
+  end
 end
