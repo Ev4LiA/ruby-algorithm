@@ -162,4 +162,54 @@ class December2026
 
     ans
   end
+
+  # 2060. Check if an Original String Exists Given Two Encoded Strings
+  # @param {String} s1
+  # @param {String} s2
+  # @return {Boolean}
+  def possibly_equals(s1, s2)
+    n = s1.size
+    m = s2.size
+    memo = {}
+    digit = ->(c) { c && c >= "1" && c <= "9" }
+
+    dfs = lambda do |i, j, diff|
+      key = (((i * 41) + j) * 2001) + diff + 1000
+      return memo[key] if memo.key?(key)
+
+      res = false
+      if i == n && j == m
+        res = diff.zero?
+      elsif i < n && digit.call(s1[i])
+        # expand a number in s1 (s1 gets ahead)
+        val = 0
+        k = i
+        while k < n && digit.call(s1[k]) && !res
+          val = (val * 10) + s1[k].to_i
+          k += 1
+          res = dfs.call(k, j, diff + val)
+        end
+      elsif j < m && digit.call(s2[j])
+        # expand a number in s2 (s2 gets ahead)
+        val = 0
+        k = j
+        while k < m && digit.call(s2[k]) && !res
+          val = (val * 10) + s2[k].to_i
+          k += 1
+          res = dfs.call(i, k, diff - val)
+        end
+      elsif diff > 0
+        # s1 has wildcards pending; s2's letter matches one
+        res = j < m && dfs.call(i, j + 1, diff - 1)
+      elsif diff < 0
+        res = i < n && dfs.call(i + 1, j, diff + 1)
+      else
+        res = i < n && j < m && s1[i] == s2[j] && dfs.call(i + 1, j + 1, 0)
+      end
+
+      memo[key] = res
+    end
+
+    dfs.call(0, 0, 0)
+  end
 end
