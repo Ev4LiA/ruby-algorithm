@@ -212,4 +212,14 @@ class December2026
 
     dfs.call(0, 0, 0)
   end
+
+  # 3545. Minimum Deletions for At Most K Distinct Characters
+  # @param {String} s
+  # @param {Integer} k
+  # @return {Integer}
+  def min_deletion(s, k)
+    counts = s.chars.tally.values.sort
+    extra = counts.size - k
+    extra <= 0 ? 0 : counts.first(extra).sum
+  end
 end
