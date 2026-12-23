@@ -222,4 +222,19 @@ class December2026
     extra = counts.size - k
     extra <= 0 ? 0 : counts.first(extra).sum
   end
+
+  # 2262. Total Appeal of A String
+  # @param {String} s
+  # @return {Integer}
+  def appeal_sum(s)
+    last = Array.new(26, -1)
+    n = s.length
+    ans = 0
+    s.each_byte.with_index do |b, i|
+      c = b - 97
+      ans += (i - last[c]) * (n - i)
+      last[c] = i
+    end
+    ans
+  end
 end
