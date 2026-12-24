@@ -237,4 +237,11 @@ class December2026
     end
     ans
   end
+
+  # 319. Bulb Switcher
+  # @param {Integer} n
+  # @return {Integer}
+  def bulb_switch(n)
+    Math.sqrt(n).floor
+  end
 end
