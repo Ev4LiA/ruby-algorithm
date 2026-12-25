@@ -244,4 +244,18 @@ class December2026
   def bulb_switch(n)
     Math.sqrt(n).floor
   end
+
+  # 672. Bulb Switcher II
+  # @param {Integer} n
+  # @param {Integer} presses
+  # @return {Integer}
+  def flip_lights(n, presses)
+    return 1 if presses == 0
+    return 2 if n == 1
+    return presses == 1 ? 3 : 4 if n == 2
+    return 4 if presses == 1
+    return 7 if presses == 2
+
+    8
+  end
 end
