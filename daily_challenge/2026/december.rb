@@ -258,4 +258,19 @@ class December2026
 
     8
   end
+
+  # 3894. Traffic Signal Color
+  # @param {Integer} timer
+  # @return {String}
+  def traffic_signal(timer)
+    if timer.zero?
+      "Green"
+    elsif timer == 30
+      "Orange"
+    elsif timer > 30 && timer <= 90
+      "Red"
+    else
+      "Invalid"
+    end
+  end
 end
