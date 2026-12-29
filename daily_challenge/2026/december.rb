@@ -273,4 +273,44 @@ class December2026
       "Invalid"
     end
   end
+
+  # 3530. Maximum Profit from Valid Topological Order in DAG
+  # @param {Integer} n
+  # @param {Integer[][]} edges
+  # @param {Integer[]} score
+  # @return {Integer}
+  def max_profit(n, edges, score)
+    pre = Array.new(n, 0)
+    edges.each { |u, v| pre[v] |= 1 << u }
+
+    size = 1 << n
+    full = size - 1
+    f = Array.new(size, -1)
+    f[0] = 0
+    pc = Array.new(size, 0) # popcount table
+
+    s = 0
+    while s < size
+      pc[s] = pc[s >> 1] + (s & 1) if s > 0
+      cur = f[s]
+      if cur >= 0
+        pos = pc[s] + 1
+        avail = full ^ s
+        while avail > 0
+          low = avail & -avail
+          avail ^= low
+          v = low.bit_length - 1
+          p = pre[v]
+          next unless (s & p) == p
+
+          t = s | low
+          val = cur + (pos * score[v])
+          f[t] = val if val > f[t]
+        end
+      end
+      s += 1
+    end
+
+    f[full]
+  end
 end
