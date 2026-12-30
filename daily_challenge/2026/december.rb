@@ -313,4 +313,14 @@ class December2026
 
     f[full]
   end
+
+  # 2053. Kth Distinct String in an Array
+  # @param {String[]} arr
+  # @param {Integer} k
+  # @return {String}
+  def kth_distinct(arr, k)
+    counts = arr.tally
+    distinct = arr.select { |s| counts[s] == 1 }
+    distinct[k - 1] || ""
+  end
 end
