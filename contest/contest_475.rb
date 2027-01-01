@@ -1,29 +1,31 @@
-class Contest475
-  # @param {Integer[]} nums
-  # @return {Integer}
-  def minimum_distance(nums)
-    last = {}
-    second_last = {}
-    min_span = Float::INFINITY
+module Contest
+  class Contest475
+    # @param {Integer[]} nums
+    # @return {Integer}
+    def minimum_distance(nums)
+      last = {}
+      second_last = {}
+      min_span = Float::INFINITY
 
-    nums.each_with_index do |val, idx|
-      if second_last.key?(val)
-        span = idx - second_last[val]
-        min_span = span if span < min_span
+      nums.each_with_index do |val, idx|
+        if second_last.key?(val)
+          span = idx - second_last[val]
+          min_span = span if span < min_span
+        end
+
+        # update
+        second_last[val] = last[val] if last.key?(val)
+        last[val] = idx
       end
 
-      # update
-      second_last[val] = last[val] if last.key?(val)
-      last[val] = idx
+      return -1 if min_span == Float::INFINITY
+
+      2 * min_span
     end
 
-    return -1 if min_span == Float::INFINITY
-
-    2 * min_span
+    # @param {Integer[][]} grid
+    # @param {Integer} k
+    # @return {Integer}
+    def max_path_score(grid, k); end
   end
-
-  # @param {Integer[][]} grid
-  # @param {Integer} k
-  # @return {Integer}
-  def max_path_score(grid, k); end
 end
