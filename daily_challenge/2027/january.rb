@@ -22,6 +22,25 @@ module DailyChallenge
         end
         low
       end
+
+      # 1796. Second Largest Digit in a String
+      # @param {String} s
+      # @return {Integer}
+      def second_highest(s)
+        first = second = -1
+        s.each_char do |c|
+          next unless c.between?("0", "9")
+
+          d = c.to_i
+          if d > first
+            second = first
+            first = d
+          elsif d < first && d > second
+            second = d
+          end
+        end
+        second
+      end
     end
   end
 end
